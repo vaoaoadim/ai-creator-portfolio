@@ -175,7 +175,7 @@ button:not([aria-disabled='true']) {
   min-inline-size: 0;
   inline-size: 100%;
   gap: var(--section-gap);
-  padding-block: clamp(1.25rem, calc(7 * var(--section-vh)), 4rem)
+  padding-block: clamp(2rem, calc(10 * var(--section-vh)), 6rem)
     var(--section-pad);
 }
 .visually-hidden,
