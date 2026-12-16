@@ -1,0 +1,32 @@
+{
+  "name": "ai-creator-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.10",
+    "@fontsource/abeezee": "5.3.1",
+    "@fontsource/koulen": "5.3.1",
+    "@fontsource/noto-sans-sc": "5.3.2",
+    "astro": "7.4.2",
+    "clsx": "2.1.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.8.1",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "5.9.3"
+  }
+}

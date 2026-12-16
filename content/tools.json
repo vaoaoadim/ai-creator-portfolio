@@ -1,0 +1,37 @@
+[
+  [
+    { "label": "ChatGPT", "asset": "chatgpt" },
+    { "label": "Gemini", "asset": "gemini" },
+    { "label": "Midjourney", "asset": "midjourney" },
+    { "label": "Kling", "asset": "kling" },
+    { "label": "ideogram", "asset": "ideogram" },
+    { "label": "ComfyUI", "asset": "comfyui" },
+    { "label": "Higgsfield", "asset": "higgsfield" },
+    { "label": "Krea", "asset": "krea" },
+    { "label": "Recraft", "asset": "recraft" },
+    { "label": "Figma", "asset": "figma" },
+    { "label": "Canva", "asset": "canva" },
+    { "label": "Photoshop", "asset": "photoshop" },
+    { "label": "Qwen", "asset": "qwen" },
+    { "label": "DeepSeek", "asset": "deepseek" },
+    { "label": "Magnific", "asset": "magnific" },
+    { "label": "Runway", "asset": "runway" },
+    { "label": "Luma", "asset": "luma" },
+    { "label": "Veo", "asset": "veo" },
+    { "label": "Seedance", "asset": "seedance" },
+    { "label": "Wan", "asset": "wan" }
+  ],
+  [
+    { "label": "Blender", "asset": "blender" },
+    { "label": "Suno", "asset": "suno" },
+    { "label": "ElevenLabs", "asset": "elevenlabs" },
+    { "label": "Lovable", "asset": "lovable" },
+    { "label": "Replit", "asset": "replit" },
+    { "label": "Cursor", "asset": "cursor" },
+    { "label": "Supabase", "asset": "supabase" },
+    { "label": "Resend", "asset": "resend" },
+    { "label": "MCP", "asset": "mcp" },
+    { "label": "Ollama", "asset": "ollama" },
+    { "label": "Hugging Face", "asset": "hugging-face" }
+  ]
+]

@@ -1,0 +1,34 @@
+---
+import profile from '../../content/profile.json';
+import Action from './Action.astro';
+import ContactLinks from './ContactLinks.astro';
+import { russianText } from '../lib/typography';
+---
+
+<footer
+  id="contacts"
+  class="footer section-fit"
+  aria-label="Контакты и навигация"
+>
+  <div class="shell section-inner footer__inner" data-reveal>
+    <ContactLinks label="Контакты в футере" />
+    <nav class="footer__nav" aria-label="Разделы в футере">
+      <Action href="#stack" kind="text">
+        Навыки
+      </Action>
+      <Action href="#projects" kind="text">
+        Мои работы
+      </Action>
+      <Action href={profile.experienceUrl} kind="text">
+        Опыт
+      </Action>
+      <Action href="#stack" kind="text">
+        Стек инструментов
+      </Action>
+    </nav>
+    <small>
+      © <span data-current-year>{new Date().getFullYear()}</span>{' '}
+      {russianText(profile.name)}
+    </small>
+  </div>
+</footer>

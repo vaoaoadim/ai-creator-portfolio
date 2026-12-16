@@ -1,0 +1,26 @@
+---
+interface Props {
+  href?: string;
+  label?: string;
+  kind?: 'primary' | 'secondary' | 'text' | 'icon';
+}
+
+const { href, label, kind = 'secondary' } = Astro.props;
+const classes = ['action', `action--${kind}`];
+---
+
+{href ? (
+  <a class:list={classes} href={href} aria-label={label}>
+    <slot />
+  </a>
+) : (
+  <button
+    type="button"
+    class:list={classes}
+    aria-label={label}
+    aria-disabled="true"
+    data-unavailable
+  >
+    <slot />
+  </button>
+)}

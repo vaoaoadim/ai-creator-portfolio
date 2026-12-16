@@ -1,0 +1,59 @@
+---
+import profile from '../../content/profile.json';
+import Action from './Action.astro';
+import ContactLinks from './ContactLinks.astro';
+import Portrait from './Portrait.astro';
+import HeroDither from './HeroDither';
+import { figmaAsset } from '../lib/figma-assets';
+import { russianText } from '../lib/typography';
+
+const plusVertical = figmaAsset('plus-v');
+const plusHorizontal = figmaAsset('plus-h');
+---
+
+<header id="home" class="hero section-fit" aria-labelledby="hero-title">
+  <div class="hero__background" aria-hidden="true">
+    <HeroDither client:only="react" />
+  </div>
+  <div class="hero__contacts">
+    <ContactLinks label="Контакты на главной" />
+  </div>
+  <div class="hero__content">
+    <Portrait
+      src={profile.photo}
+      alt={profile.name}
+      initials={profile.initials}
+    />
+    <div class="hero__identity">
+      <h1 id="hero-title">
+        <span class="highlight">{russianText(profile.name)}</span>
+      </h1>
+      <p class="hero__role">
+        <span class="highlight">{profile.role}</span>
+      </p>
+    </div>
+    <p class="hero__description">
+      <span class="highlight">{russianText(profile.description)}</span>
+    </p>
+    <nav class="hero__actions" aria-label="Разделы портфолио">
+      <div class="hero__action-row">
+        <Action href="#projects" kind="primary">
+          Мои работы
+        </Action>
+        <Action href="#stack">Навыки</Action>
+      </div>
+      <div class="hero__action-row">
+        <Action href={profile.experienceUrl}>Опыт</Action>
+        <Action href={profile.moreUrl}>
+          Больше
+          {plusVertical && plusHorizontal && (
+            <span class="hero__plus" aria-hidden="true">
+              <img src={plusVertical} alt="" decoding="async" />
+              <img src={plusHorizontal} alt="" decoding="async" />
+            </span>
+          )}
+        </Action>
+      </div>
+    </nav>
+  </div>
+</header>

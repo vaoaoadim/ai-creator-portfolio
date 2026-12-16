@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import Action from './Action.astro';
+import ProjectMedia from './ProjectMedia.astro';
+import { russianText } from '../lib/typography';
+
+const projects = (await getCollection('projects')).sort(
+  (first, second) =>
+    first.data.order - second.data.order || first.id.localeCompare(second.id),
+);
+---
+
+<section
+  id="projects"
+  class="projects section-fit"
+  aria-labelledby="projects-title"
+>
+  <div class="shell section-inner" data-reveal>
+    <h2 id="projects-title" class="section-label section-label--dark">
+      Проекты
+    </h2>
+    {projects.length > 0 && (
+      <div class="projects__grid">
+        {projects.map(({ data: project }) => (
+          <article class="project">
+            <ProjectMedia
+              cover={project.cover}
+              video={project.video}
+              title={project.title}
+            />
+            <div class="project__body">
+              <h3>{russianText(project.title)}</h3>
+              <p>{russianText(project.description)}</p>
+              {project.tags.length > 0 && (
+                <ul class="project__tags" aria-label="Технологии">
+                  {project.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+              )}
+              <Action
+                href={project.url}
+                kind="text"
+                label={`Открыть проект «${project.title}»`}
+              >
+                Открыть проект
+              </Action>
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

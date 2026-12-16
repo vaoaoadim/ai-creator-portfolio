@@ -1,0 +1,59 @@
+---
+import profile from '../../content/profile.json';
+import Hero from '../components/Hero.astro';
+import ToolStack from '../components/ToolStack.astro';
+import Projects from '../components/Projects.astro';
+import Footer from '../components/Footer.astro';
+import favicon from '../assets/favicon.svg?url';
+import notoCyrillic from '@fontsource/noto-sans-sc/files/noto-sans-sc-cyrillic-400-normal.woff2?url';
+import '@fontsource/abeezee/latin-400.css';
+import '@fontsource/koulen/latin-400.css';
+import '../styles/site.css';
+
+const title = `${profile.name} — ${profile.role}`;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <link
+      rel="preload"
+      href={notoCyrillic}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <title>{title}</title>
+    <meta name="description" content={profile.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={profile.description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical.href} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      К содержанию
+    </a>
+    <main id="main">
+      <Hero />
+      <ToolStack />
+      <Projects />
+    </main>
+    <Footer />
+    <p
+      class="action-notice"
+      role="status"
+      aria-live="polite"
+      data-action-notice
+    ></p>
+    <script>
+      import '../scripts/page';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+---
+interface Props {
+  src?: string;
+  alt: string;
+  initials: string;
+}
+
+// TODO: Replace the placeholder with the approved portrait in content/profile.json.
+const { src, alt, initials } = Astro.props;
+---
+
+<div class="portrait">
+  {src ? (
+    <img
+      src={src}
+      alt={alt}
+      width="398"
+      height="313"
+      decoding="async"
+      fetchpriority="high"
+    />
+  ) : (
+    <svg
+      viewBox="0 0 398 313"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <text x="199" y="157" dominant-baseline="central" text-anchor="middle">
+        {initials}
+      </text>
+    </svg>
+  )}
+</div>

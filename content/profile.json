@@ -1,0 +1,15 @@
+{
+  "name": "Беднов В.",
+  "initials": "ВБ",
+  "role": "AI - Creator",
+  "description": "Ключевые\u00a0визуалы, видео\u00a0и\u00a0motion, озвучка\u00a0и\u00a0звук, лендинги, мини-продукты, цифровые\u00a0продукты, мини-игры и агентные\u00a0автоматизации.",
+  "contacts": [
+    { "label": "GitHub", "asset": "github", "href": "" },
+    { "label": "Почта", "asset": "mail", "href": "" },
+    { "label": "Telegram", "asset": "telegram", "href": "" },
+    { "label": "Pinterest", "asset": "pinterest", "href": "" }
+  ],
+  "photo": "",
+  "experienceUrl": "",
+  "moreUrl": ""
+}

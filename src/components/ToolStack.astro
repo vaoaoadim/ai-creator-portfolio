@@ -1,0 +1,105 @@
+---
+import toolPages from '../../content/tools.json';
+import { figmaAsset } from '../lib/figma-assets';
+
+const pages = toolPages.filter((page) => page.length > 0);
+const divider = figmaAsset('divider');
+const enabled = figmaAsset('pager-enabled');
+const disabled = figmaAsset('pager-disabled');
+---
+
+<section
+  id="stack"
+  class="stack section-fit"
+  aria-labelledby="stack-title"
+  data-tool-stack
+>
+  <div class="shell section-inner" data-reveal>
+    <h2 id="stack-title" class="section-label">
+      Стек инструментов
+    </h2>
+    {divider ? (
+      <img class="stack__divider" src={divider} alt="" decoding="async" />
+    ) : (
+      <div class="stack__divider" aria-hidden="true"></div>
+    )}
+    <div
+      class="stack__viewport"
+      data-stack-viewport
+      id="stack-pages"
+      tabindex="0"
+      role="group"
+      aria-label="Страницы стека инструментов"
+    >
+      {pages.map((tools, index) => (
+        <ul
+          class="stack__page"
+          data-stack-page
+          aria-label={`Страница ${index + 1} из ${pages.length}`}
+        >
+          {tools.map((tool) => {
+            const src = figmaAsset(tool.asset);
+            return (
+              <li class="stack__tool">
+                {tool.label}
+                {src && (
+                  <img src={src} alt="" loading="lazy" decoding="async" />
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      ))}
+    </div>
+    {pages.length > 1 && (
+      <div class="stack__controls" data-stack-controls hidden>
+        {([-1, 1] as const).map((direction) => (
+          <button
+            class="stack__arrow"
+            type="button"
+            data-stack-direction={direction}
+            aria-controls="stack-pages"
+            aria-label={
+              direction < 0 ? 'Предыдущая страница' : 'Следующая страница'
+            }
+            aria-disabled={direction < 0 ? 'true' : 'false'}
+          >
+            {enabled && disabled && (
+              <span class="stack__arrow-art" aria-hidden="true">
+                <img
+                  src={enabled}
+                  class="stack__arrow-enabled"
+                  alt=""
+                  decoding="async"
+                />
+                <img
+                  src={disabled}
+                  class="stack__arrow-disabled"
+                  alt=""
+                  decoding="async"
+                />
+              </span>
+            )}
+            <span class="stack__arrow-glyph" aria-hidden="true">
+              {direction < 0 ? '<' : '>'}
+            </span>
+          </button>
+        ))}
+      </div>
+    )}
+    <p
+      class="visually-hidden"
+      data-stack-status
+      aria-live="polite"
+      aria-atomic="true"
+    ></p>
+  </div>
+</section>
+
+<script>
+  import { mountToolStack } from '../scripts/tool-stack';
+
+  document
+    .querySelectorAll<HTMLElement>('[data-tool-stack]')
+    .forEach(mountToolStack);
+</script>

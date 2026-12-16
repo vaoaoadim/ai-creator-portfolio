@@ -1,0 +1,31 @@
+---
+import Action from './Action.astro';
+import profile from '../../content/profile.json';
+import { figmaAsset } from '../lib/figma-assets';
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<nav class="contacts" aria-label={label}>
+  {profile.contacts.map((contact) => {
+    const src = figmaAsset(contact.asset);
+    return (
+      <Action href={contact.href} label={contact.label} kind="icon">
+        {src ? (
+          <img
+            src={src}
+            alt=""
+            decoding="async"
+            class:list={['contact-icon', `contact-icon--${contact.asset}`]}
+          />
+        ) : (
+          <span class="contact-label">{contact.label}</span>
+        )}
+      </Action>
+    );
+  })}
+</nav>

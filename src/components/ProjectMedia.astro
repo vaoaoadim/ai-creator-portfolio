@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Project = CollectionEntry<'projects'>['data'];
+interface Props {
+  cover: Project['cover'];
+  video?: Project['video'];
+  title: string;
+}
+
+const { cover, video, title } = Astro.props;
+---
+
+{video ? (
+  <video
+    class="project-media"
+    controls
+    playsinline
+    preload="none"
+    poster={cover.src}
+    width={cover.width}
+    height={cover.height}
+    aria-label={`Видео проекта «${title}»`}
+  >
+    {video.webm && <source src={video.webm} type="video/webm" />}
+    <source src={video.mp4} type="video/mp4" />
+    {video.captions && (
+      <track
+        src={video.captions}
+        kind="captions"
+        srclang="ru"
+        label="Русские субтитры"
+      />
+    )}
+    <a href={video.mp4}>Открыть видео</a>
+  </video>
+) : (
+  <picture>
+    {cover.avif && <source srcset={cover.avif} type="image/avif" />}
+    {cover.webp && <source srcset={cover.webp} type="image/webp" />}
+    <img
+      class="project-media"
+      src={cover.src}
+      alt={cover.alt}
+      width={cover.width}
+      height={cover.height}
+      loading="lazy"
+      decoding="async"
+    />
+  </picture>
+)}
