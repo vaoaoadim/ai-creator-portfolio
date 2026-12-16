@@ -175,7 +175,8 @@ button:not([aria-disabled='true']) {
   min-inline-size: 0;
   inline-size: 100%;
   gap: var(--section-gap);
-  padding-block: var(--section-pad);
+  padding-block: clamp(1.25rem, calc(7 * var(--section-vh)), 4rem)
+    var(--section-pad);
 }
 .visually-hidden,
 .action-notice:not([data-visible]) {
@@ -568,6 +569,9 @@ button:not([aria-disabled='true']) {
   transform: scale(0.96);
 }
 
+.projects {
+  background: var(--color-surface);
+}
 .projects__grid {
   display: grid;
   flex: 1 1 auto;
