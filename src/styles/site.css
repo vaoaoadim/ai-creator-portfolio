@@ -297,7 +297,7 @@ button:not([aria-disabled='true']) {
 
 .hero {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   justify-items: center;
   row-gap: var(--section-gap);
   padding: var(--section-pad) var(--gutter);
@@ -325,8 +325,9 @@ button:not([aria-disabled='true']) {
   position: relative;
 }
 .hero__contacts {
-  justify-self: start;
-  margin-inline-start: calc(10px - var(--gutter));
+  position: absolute;
+  top: var(--section-pad);
+  left: 10px;
 }
 .hero__contacts .contacts {
   gap: 6px;
@@ -340,14 +341,16 @@ button:not([aria-disabled='true']) {
   border-radius: 0;
 }
 .hero__content {
-  --hero-panel-width: min(100%, max(9rem, 50%));
+  --hero-panel-width: min(100%, max(13.5rem, 75%));
   width: min(100%, clamp(18rem, 24vw, 25.125rem));
   min-height: 0;
   max-height: 100%;
   align-self: center;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--section-gap);
+  text-align: center;
 }
 .portrait {
   flex: none;
@@ -393,17 +396,14 @@ button:not([aria-disabled='true']) {
   -webkit-box-decoration-break: clone;
 }
 .hero__actions {
+  --hero-action-height: 33px;
+  --hero-action-gap: calc(var(--control-target) - var(--hero-action-height));
   display: grid;
   width: var(--hero-panel-width);
-  --hero-action-height: clamp(
-    calc(var(--control-target) / 2),
-    min(1.8vw, calc(3.25 * var(--section-vh))),
-    2.1875rem
-  );
 }
 .hero__action-row {
   display: grid;
-  gap: calc(var(--s1) / 2);
+  gap: var(--hero-action-gap);
   grid-template-columns: 3fr 2fr;
 }
 .hero__action-row + .hero__action-row {
@@ -415,7 +415,7 @@ button:not([aria-disabled='true']) {
   gap: var(--s1);
   padding: 0 var(--s1);
   background: transparent;
-  font-size: max(var(--text-caption), var(--text-action) / 2);
+  font-size: clamp(0.75rem, var(--text-action) * 0.6, 1.125rem);
   white-space: nowrap;
 }
 .hero__action-row .action::before {
@@ -697,14 +697,6 @@ video.project-media {
 }
 
 @media (min-width: 768px) {
-  .hero {
-    grid-template-rows: minmax(0, 1fr);
-  }
-  .hero__contacts {
-    position: absolute;
-    top: var(--section-pad);
-    left: var(--gutter);
-  }
   .stack__page {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     padding-inline: 4vw;
@@ -771,46 +763,56 @@ video.project-media {
   }
 }
 
-@media (min-width: 540px) and (max-height: 520px) {
+@media (max-width: 767px) and (max-height: 720px) {
   .hero {
     grid-template-rows: auto minmax(0, 1fr);
   }
   .hero__contacts {
     position: static;
-  }
-  .hero__content {
-    --hero-panel-width: clamp(9rem, calc(42 * var(--section-vh)), 12.5rem);
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-    grid-template-rows: repeat(3, auto);
-    width: min(100%, 43rem);
-  }
-  .hero__content .portrait {
-    align-self: center;
-    grid-row: 1 / 4;
+    justify-self: start;
+    margin-inline-start: calc(10px - var(--gutter));
   }
 }
 
-@media (max-width: 539px) and (max-height: 480px) {
-  .hero__content {
-    --hero-panel-width: 9rem;
-    display: grid;
-    grid-template-columns: var(--hero-panel-width) minmax(0, 1fr);
-    align-items: center;
-  }
-  .hero__description,
-  .hero__actions {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 539px) and (max-height: 400px) {
+@media (max-height: 560px) {
   .hero {
     padding-block: var(--s2);
     row-gap: var(--s1);
   }
   .hero__content {
-    gap: var(--s1);
+    --hero-panel-width: clamp(
+      8rem,
+      calc(100 * var(--section-vh) - 16.25rem),
+      13.5rem
+    );
+    gap: clamp(var(--s1), calc(1.5 * var(--section-vh)), var(--s3));
+  }
+  .hero__identity {
+    display: flex;
+    justify-content: center;
+    gap: var(--s2);
+  }
+  .hero__action-row:first-child {
+    grid-template-columns:
+      minmax(4.5rem, 3fr)
+      minmax(var(--control-target), 2fr);
+  }
+  .hero__action-row:first-child .action {
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 380px) {
+  .hero {
+    padding-block: calc(var(--s1) / 2);
+    row-gap: calc(var(--s1) / 2);
+  }
+  .hero__identity h1,
+  .hero__role {
+    font-size: 1rem;
+  }
+  .hero__description {
+    line-height: 1.18;
   }
 }
 
