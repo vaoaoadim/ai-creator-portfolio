@@ -3,11 +3,16 @@ import { Dither } from '@/components/ui/dither';
 import '../styles/dither-utilities.css';
 
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+const pointerQuery =
+  '(min-width: 768px) and (hover: hover) and (pointer: fine)';
 const colors = [
   'var(--gas-navy)',
-  'var(--gas-ash-copper)',
-  'var(--gas-emerald)',
+  'var(--gas-blue)',
   'var(--gas-teal)',
+  'var(--gas-light-gray)',
+  'var(--gas-ash-copper)',
+  'var(--gas-red)',
+  'var(--gas-orange)',
   'var(--gas-gold)',
 ] as const;
 
@@ -26,17 +31,27 @@ float field(vec2 uv, float t) {
 }
 `;
 
-function subscribe(onChange: () => void) {
-  const media = window.matchMedia(reducedMotionQuery);
+function subscribeToMedia(query: string, onChange: () => void) {
+  const media = window.matchMedia(query);
   media.addEventListener('change', onChange);
   return () => media.removeEventListener('change', onChange);
 }
 
+const subscribeToReducedMotion = (onChange: () => void) =>
+  subscribeToMedia(reducedMotionQuery, onChange);
+const subscribeToPointer = (onChange: () => void) =>
+  subscribeToMedia(pointerQuery, onChange);
+
 export default function HeroDither() {
   const reducedMotion = useSyncExternalStore(
-    subscribe,
+    subscribeToReducedMotion,
     () => window.matchMedia(reducedMotionQuery).matches,
     () => true,
+  );
+  const canHoverWithPointer = useSyncExternalStore(
+    subscribeToPointer,
+    () => window.matchMedia(pointerQuery).matches,
+    () => false,
   );
 
   return (
@@ -48,7 +63,7 @@ export default function HeroDither() {
       matrix={8}
       speed={reducedMotion ? 0 : 1}
       fps={30}
-      interactive
+      interactive={canHoverWithPointer && !reducedMotion}
       className="absolute inset-0 size-full"
     />
   );

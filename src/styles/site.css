@@ -24,9 +24,12 @@
 :root {
   --gas-navy: #0a192f;
   --gas-ash-copper: #825c4b;
-  --gas-emerald: #0d5c4a;
+  --gas-light-gray: #f2f2f2;
   --gas-teal: #1a7a8a;
   --gas-gold: #6b5a1a;
+  --gas-blue: #1677ff;
+  --gas-red: #ff361e;
+  --gas-orange: #ff9100;
   --color-accent: #dbfa94;
   --color-accent-hover: #c5e185;
   --color-accent-active: #c1dc82;
@@ -312,7 +315,7 @@ button:not([aria-disabled='true']) {
   background:
     radial-gradient(ellipse at 18% 20%, var(--gas-ash-copper), transparent 58%),
     radial-gradient(ellipse at 86% 27%, var(--gas-teal), transparent 54%),
-    radial-gradient(ellipse at 60% 84%, var(--gas-emerald), transparent 62%),
+    radial-gradient(ellipse at 60% 84%, var(--gas-light-gray), transparent 62%),
     radial-gradient(ellipse at 99% 88%, var(--gas-gold), transparent 55%),
     var(--gas-navy);
 }
