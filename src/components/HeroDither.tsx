@@ -5,16 +5,7 @@ import '../styles/dither-utilities.css';
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 const pointerQuery =
   '(min-width: 768px) and (hover: hover) and (pointer: fine)';
-const colors = [
-  'var(--gas-navy)',
-  'var(--gas-light-gray)',
-  'var(--gas-yellow)',
-  'var(--gas-orange)',
-  'var(--gas-blue)',
-  'var(--gas-ash-copper)',
-  'var(--gas-red)',
-  'var(--gas-light-yellow)',
-] as const;
+const colors = ['var(--color-accent)'] as const;
 
 const gasoline = `
 float field(vec2 uv, float t) {
