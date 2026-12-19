@@ -314,9 +314,7 @@ button:not([aria-disabled='true']) {
   z-index: -10;
   background:
     radial-gradient(ellipse at 18% 20%, var(--gas-ash-copper), transparent 58%),
-    radial-gradient(ellipse at 86% 27%, var(--gas-teal), transparent 54%),
     radial-gradient(ellipse at 60% 84%, var(--gas-light-gray), transparent 62%),
-    radial-gradient(ellipse at 99% 88%, var(--gas-gold), transparent 55%),
     var(--gas-navy);
 }
 
