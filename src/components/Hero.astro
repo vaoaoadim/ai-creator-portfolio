@@ -24,17 +24,11 @@ const plusHorizontal = figmaAsset('plus-h');
       alt={profile.name}
       initials={profile.initials}
     />
-    <div class="hero__identity">
-      <h1 id="hero-title">
-        <span class="highlight">{russianText(profile.name)}</span>
-      </h1>
-      <p class="hero__role">
-        <span class="highlight">{profile.role}</span>
-      </p>
+    <div class="hero__bio">
+      <h1 id="hero-title">{russianText(profile.name)}</h1>
+      <p class="hero__role">{profile.role}</p>
+      <p class="hero__description">{russianText(profile.description)}</p>
     </div>
-    <p class="hero__description">
-      <span class="highlight">{russianText(profile.description)}</span>
-    </p>
     <nav class="hero__actions" aria-label="Разделы портфолио">
       <div class="hero__action-row">
         <Action href="#projects" kind="primary">
