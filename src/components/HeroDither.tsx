@@ -7,13 +7,13 @@ const pointerQuery =
   '(min-width: 768px) and (hover: hover) and (pointer: fine)';
 const colors = [
   'var(--gas-navy)',
-  'var(--gas-blue)',
-  'var(--gas-teal)',
   'var(--gas-light-gray)',
+  'var(--gas-yellow)',
+  'var(--gas-orange)',
+  'var(--gas-blue)',
   'var(--gas-ash-copper)',
   'var(--gas-red)',
-  'var(--gas-orange)',
-  'var(--gas-gold)',
+  'var(--gas-light-yellow)',
 ] as const;
 
 const gasoline = `
