@@ -5,17 +5,30 @@ import ContactLinks from './ContactLinks.astro';
 import Portrait from './Portrait.astro';
 import HeroDither from './HeroDither';
 import { figmaAsset } from '../lib/figma-assets';
-import { russianText } from '../lib/typography';
 
 const plusVertical = figmaAsset('plus-v');
 const plusHorizontal = figmaAsset('plus-h');
-const bioDescription = russianText(profile.description).replace(
-  /(\S+)\s+(\S+)$/u,
-  '$1\u00a0$2',
-);
+const role = profile.role.replaceAll(' ', '\u00a0');
 ---
 
 <header id="home" class="hero section-fit" aria-labelledby="hero-title">
+  <svg class="hero__mask" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter
+        id="hero-mask-feather"
+        x="-20%"
+        y="-20%"
+        width="140%"
+        height="140%"
+      >
+        <feGaussianBlur stdDeviation="4" />
+      </filter>
+      <mask id="hero-dither-mask" maskUnits="userSpaceOnUse">
+        <rect x="0" y="0" fill="white" />
+        <g fill="black" filter="url(#hero-mask-feather)"></g>
+      </mask>
+    </defs>
+  </svg>
   <div class="hero__background" aria-hidden="true">
     <HeroDither client:only="react" />
   </div>
@@ -23,22 +36,30 @@ const bioDescription = russianText(profile.description).replace(
     <ContactLinks label="Контакты на главной" />
   </div>
   <div class="hero__content">
-    <Portrait
-      src={profile.photo}
-      alt={profile.name}
-      initials={profile.initials}
-    />
-    <div class="hero__bio">
-      <h1 id="hero-title">
-        <span>{russianText(profile.name)}</span>
-      </h1>
-      <p class="hero__role">
-        <span>{profile.role}</span>
-      </p>
-      <p class="hero__description">
-        <span>{bioDescription}</span>
+    <h1 id="hero-title" class="hero__title">
+      Обо мне
+    </h1>
+    <div class="hero__intro">
+      <span class="hero__bracket" aria-hidden="true">
+        (
+      </span>
+      <p>
+        Привет, меня зовут<strong>{profile.fullName}</strong>
       </p>
     </div>
+    <div class="hero__role">
+      <p>
+        Я&nbsp;<strong>{role}</strong>
+      </p>
+      <span class="hero__bracket" aria-hidden="true">
+        )
+      </span>
+    </div>
+    <Portrait
+      src={profile.photo}
+      alt={profile.fullName}
+      initials={profile.initials}
+    />
     <nav class="hero__actions" aria-label="Разделы портфолио">
       <div class="hero__action-row">
         <Action href="#projects" kind="primary">
@@ -63,33 +84,50 @@ const bioDescription = russianText(profile.description).replace(
 </header>
 
 <script>
-  const hero = document.querySelector('#home');
-  const layer = hero?.querySelector<HTMLElement>('.hero__background');
-  const bio = hero?.querySelector('.hero__bio');
-  const content = hero?.querySelector('.hero__content');
+  function maskHero(hero: HTMLElement) {
+    const layer = hero.querySelector<HTMLElement>('.hero__background');
+    const mask = hero.querySelector('#hero-dither-mask');
+    const base = mask?.querySelector('rect');
+    const cutouts = mask?.querySelector('g');
+    const content = hero.querySelector('.hero__content');
+    if (!layer || !mask || !base || !cutouts || !content) return;
 
-  if (layer && bio && content) {
-    const background = layer;
-    const text = bio;
-    const updateCutout = () => {
-      const bounds = background.getBoundingClientRect();
-      const rect = text.getBoundingClientRect();
-      const left = Math.floor(rect.left - bounds.left);
-      const top = Math.floor(rect.top - bounds.top);
-      const right = Math.ceil(rect.right - bounds.left);
-      const bottom = Math.ceil(rect.bottom - bounds.top);
-
-      background.style.clipPath = `polygon(evenodd,
-        0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-        ${left}px ${top}px, ${right}px ${top}px,
-        ${right}px ${bottom}px, ${left}px ${bottom}px, ${left}px ${top}px
-      )`;
+    const elements = [
+      ...hero.querySelectorAll(
+        '.hero__title, .hero__intro p, .hero__role p, .hero__bracket, .portrait, .hero__actions .action, .hero__contacts .contact-icon',
+      ),
+    ];
+    const edge = 12;
+    const holes = elements.map(() =>
+      cutouts.appendChild(
+        document.createElementNS('http://www.w3.org/2000/svg', 'rect'),
+      ),
+    );
+    const update = () => {
+      const bounds = layer.getBoundingClientRect();
+      for (const element of [mask, base]) {
+        element.setAttribute('width', String(bounds.width));
+        element.setAttribute('height', String(bounds.height));
+      }
+      elements.forEach((element, index) => {
+        const rect = element.getBoundingClientRect();
+        const hole = holes[index]!;
+        const padding = rect.width && rect.height ? edge : 0;
+        hole.setAttribute('x', String(rect.left - bounds.left - padding));
+        hole.setAttribute('y', String(rect.top - bounds.top - padding));
+        hole.setAttribute('width', String(rect.width + 2 * padding));
+        hole.setAttribute('height', String(rect.height + 2 * padding));
+        hole.setAttribute('rx', '8');
+      });
+      layer.dataset.maskReady = '';
     };
-
-    const observer = new ResizeObserver(updateCutout);
-    observer.observe(background);
+    const observer = new ResizeObserver(update);
+    observer.observe(layer);
     observer.observe(content);
-    observer.observe(text);
-    updateCutout();
+    elements.forEach((element) => observer.observe(element));
+    update();
   }
+
+  const hero = document.querySelector<HTMLElement>('#home');
+  if (hero) maskHero(hero);
 </script>

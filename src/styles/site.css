@@ -21,6 +21,16 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('@fontsource/noto-sans-sc/files/noto-sans-sc-cyrillic-900-normal.woff2')
+    format('woff2');
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
 :root {
   --color-accent: #dbfa94;
   --color-accent-hover: #c5e185;
@@ -306,15 +316,19 @@ button:not([aria-disabled='true']) {
   position: absolute;
   inset: 0;
   z-index: -10;
-  clip-path: inset(50%);
+  visibility: hidden;
+  mask: url(#hero-dither-mask);
+}
+.hero__background[data-mask-ready] {
+  visibility: visible;
+}
+.hero__mask {
+  position: absolute;
 }
 
 .hero__contacts,
 .hero__content {
   z-index: 10;
-}
-.hero__content {
-  position: relative;
 }
 .hero__contacts {
   position: absolute;
@@ -334,21 +348,109 @@ button:not([aria-disabled='true']) {
 }
 .hero__content {
   --hero-copy-size: clamp(0.75rem, var(--text-action) * 0.6, 1.125rem);
-  --hero-panel-base-width: min(100%, max(13.5rem, 75%));
-  --hero-action-gap-reduction: 4px;
-  --hero-panel-width: calc(
-    var(--hero-panel-base-width) - var(--hero-action-gap-reduction)
+  --hero-portrait-size: min(
+    clamp(10rem, 66vw, 20rem),
+    max(10rem, calc(100 * var(--section-vh) - 23rem))
   );
-  width: min(100%, clamp(18rem, 24vw, 25.125rem));
+  position: relative;
+  width: min(100%, 36rem);
   align-self: center;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'title title'
+    'intro role'
+    'portrait portrait'
+    'actions actions';
   align-items: center;
-  gap: var(--section-gap);
+  justify-items: center;
+  gap: clamp(0.5rem, calc(3.8 * var(--section-vh)), 2.5rem)
+    clamp(0.5rem, 3.4vw, 3.75rem);
+  color: var(--color-on-ink);
+  text-align: center;
+  hyphens: none;
+}
+.hero__title {
+  grid-area: title;
+  font-size: clamp(2.25rem, 10vw, 4.75rem);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.075em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hero__intro,
+.hero__role {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  font-size: clamp(0.875rem, 3.6vw, 1.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.hero__intro {
+  grid-area: intro;
+}
+.hero__intro strong {
+  display: block;
+}
+.hero__role {
+  grid-area: role;
+}
+.hero__bracket {
+  display: none;
+  font-weight: 400;
+  line-height: 1;
+}
+@media (min-width: 820px) {
+  .hero__content {
+    --hero-portrait-size: clamp(
+      10rem,
+      min(28.7vw, calc(51 * var(--section-vh))),
+      31rem
+    );
+    width: min(100%, 80rem);
+    grid-template-columns: minmax(0, 1fr) var(--hero-portrait-size) minmax(
+        0,
+        1fr
+      );
+    grid-template-areas:
+      '. title .'
+      'intro portrait role'
+      '. actions .';
+  }
+  .hero__title {
+    font-size: clamp(
+      2.75rem,
+      min(7.45vw, calc(13.2 * var(--section-vh))),
+      7rem
+    );
+  }
+  .hero__intro,
+  .hero__role {
+    width: min(100%, calc(var(--hero-portrait-size) * 0.72));
+    gap: 0.4em;
+    font-size: clamp(1rem, min(2vw, calc(4.35 * var(--section-vh))), 2.25rem);
+  }
+  .hero__intro p,
+  .hero__role p {
+    flex: 1;
+  }
+  .hero__intro {
+    justify-self: end;
+  }
+  .hero__role {
+    justify-self: start;
+  }
+  .hero__bracket {
+    display: inline;
+    font-size: 3.25em;
+  }
 }
 .portrait {
-  flex: none;
-  width: var(--hero-panel-width);
+  grid-area: portrait;
+  width: min(100%, var(--hero-portrait-size));
   aspect-ratio: 1;
   color: var(--color-ink);
   background: var(--color-photo-placeholder);
@@ -363,46 +465,13 @@ button:not([aria-disabled='true']) {
   height: 100%;
   font: 400 4.5rem var(--font-body);
 }
-.hero__bio,
-.hero__actions {
-  flex: none;
-}
-.hero__bio {
-  display: grid;
-  width: var(--hero-panel-width);
-  gap: var(--s1);
-  color: var(--color-on-ink);
-  font-size: var(--hero-copy-size);
-  line-height: 1.4;
-  text-align: start;
-  hyphens: none;
-}
-.hero__bio span {
-  padding-inline: 2px;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-.hero__bio h1,
-.hero__role {
-  font-weight: 400;
-  white-space: nowrap;
-}
-.hero__bio h1 {
-  font-size: calc(var(--hero-copy-size) * 1.25);
-  line-height: 1.2;
-}
-.hero__description {
-  text-wrap: balance;
-}
 .hero__actions {
   --hero-action-height: 33px;
   --hero-action-inset: var(--s4);
-  --hero-action-gap: calc(
-    var(--control-target) - var(--hero-action-height) -
-      var(--hero-action-gap-reduction)
-  );
+  --hero-action-gap: 7px;
+  grid-area: actions;
   display: grid;
-  width: var(--hero-panel-width);
+  width: min(100%, var(--hero-portrait-size));
 }
 .hero__action-row {
   display: grid;
@@ -420,6 +489,7 @@ button:not([aria-disabled='true']) {
   padding-block: 0;
   padding-inline: var(--hero-action-inset) var(--s1);
   background: transparent;
+  color: var(--color-ink);
   font-size: var(--hero-copy-size);
   white-space: nowrap;
 }
@@ -771,7 +841,7 @@ video.project-media {
   }
 }
 
-@media (max-width: 767px) and (max-height: 720px) {
+@media (max-width: 819px) {
   .hero {
     grid-template-rows: auto 1fr;
   }
@@ -788,11 +858,6 @@ video.project-media {
     row-gap: var(--s1);
   }
   .hero__content {
-    --hero-panel-base-width: clamp(
-      11rem,
-      calc(100 * var(--section-vh) - 16.25rem),
-      13.5rem
-    );
     gap: clamp(var(--s1), calc(1.5 * var(--section-vh)), var(--s3));
   }
   .hero__actions {
@@ -809,6 +874,24 @@ video.project-media {
   .hero {
     padding-block: calc(var(--s1) / 2);
     row-gap: calc(var(--s1) / 2);
+  }
+}
+
+@media (max-width: 819px) and (max-height: 560px) {
+  .hero__content {
+    --hero-portrait-size: clamp(
+      8.75rem,
+      calc(100 * var(--section-vh) - 14.5rem),
+      15rem
+    );
+    row-gap: var(--s1);
+  }
+  .hero__title {
+    font-size: clamp(2.25rem, 8vw, 2.75rem);
+  }
+  .hero__intro,
+  .hero__role {
+    font-size: clamp(0.875rem, 3vw, 1rem);
   }
 }
 
