@@ -426,6 +426,13 @@ button:not([aria-disabled='true']) {
   font-size: clamp(0.75rem, var(--text-action) * 0.6, 1.125rem);
   white-space: nowrap;
 }
+.hero__action-row:first-child .action {
+  justify-content: center;
+  padding-inline: 0;
+}
+.hero__action-row + .hero__action-row .action:last-child {
+  padding-inline: var(--hero-action-inset);
+}
 .hero__action-row .action::before {
   content: '';
   position: absolute;
@@ -798,9 +805,6 @@ video.project-media {
     grid-template-columns:
       minmax(4.75rem, 3fr)
       minmax(3.125rem, 2fr);
-  }
-  .hero__action-row:first-child .action {
-    padding-inline-end: 0;
   }
 }
 
