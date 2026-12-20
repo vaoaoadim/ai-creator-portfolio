@@ -57,7 +57,6 @@
     min(1rem + 0.38vw, calc(2.6 * var(--section-vh))),
     1.5rem
   );
-  --text-role: var(--text-h1);
   --text-body: clamp(
     0.75rem,
     min(0.87rem + 0.6vw, calc(2.7 * var(--section-vh))),
@@ -340,6 +339,7 @@ button:not([aria-disabled='true']) {
   border-radius: 0;
 }
 .hero__content {
+  --hero-copy-size: clamp(0.75rem, var(--text-action) * 0.6, 1.125rem);
   --hero-panel-base-width: min(100%, max(13.5rem, 75%));
   --hero-action-gap-reduction: 4px;
   --hero-panel-width: calc(
@@ -377,25 +377,29 @@ button:not([aria-disabled='true']) {
   display: grid;
   width: var(--hero-panel-width);
   gap: var(--s1);
-  padding: var(--s2);
-  background: var(--color-ink);
   color: var(--color-on-ink);
+  font-size: var(--hero-copy-size);
+  line-height: 1.4;
   text-align: start;
-  overflow-wrap: anywhere;
+  hyphens: none;
+}
+.hero__bio span {
+  padding-inline: 2px;
+  background: var(--color-ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .hero__bio h1,
 .hero__role {
-  font-size: var(--text-h1);
-  line-height: 1.16;
   font-weight: 400;
+  white-space: nowrap;
 }
-.hero__role {
-  font-size: var(--text-role);
+.hero__bio h1 {
+  font-size: calc(var(--hero-copy-size) * 1.25);
+  line-height: 1.2;
 }
 .hero__description {
-  font-size: var(--text-body);
-  line-height: 1.24;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .hero__actions {
   --hero-action-height: 33px;
@@ -423,7 +427,7 @@ button:not([aria-disabled='true']) {
   padding-block: 0;
   padding-inline: var(--hero-action-inset) var(--s1);
   background: transparent;
-  font-size: clamp(0.75rem, var(--text-action) * 0.6, 1.125rem);
+  font-size: var(--hero-copy-size);
   white-space: nowrap;
 }
 .hero__action-row:first-child .action {
@@ -792,7 +796,7 @@ video.project-media {
   }
   .hero__content {
     --hero-panel-base-width: clamp(
-      8.625rem,
+      11rem,
       calc(100 * var(--section-vh) - 16.25rem),
       13.5rem
     );
@@ -812,13 +816,6 @@ video.project-media {
   .hero {
     padding-block: calc(var(--s1) / 2);
     row-gap: calc(var(--s1) / 2);
-  }
-  .hero__bio h1,
-  .hero__role {
-    font-size: 1rem;
-  }
-  .hero__description {
-    line-height: 1.18;
   }
 }
 

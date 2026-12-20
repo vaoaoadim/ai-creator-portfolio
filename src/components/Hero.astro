@@ -9,6 +9,10 @@ import { russianText } from '../lib/typography';
 
 const plusVertical = figmaAsset('plus-v');
 const plusHorizontal = figmaAsset('plus-h');
+const bioDescription = russianText(profile.description).replace(
+  /(\S+)\s+(\S+)$/u,
+  '$1\u00a0$2',
+);
 ---
 
 <header id="home" class="hero section-fit" aria-labelledby="hero-title">
@@ -25,9 +29,15 @@ const plusHorizontal = figmaAsset('plus-h');
       initials={profile.initials}
     />
     <div class="hero__bio">
-      <h1 id="hero-title">{russianText(profile.name)}</h1>
-      <p class="hero__role">{profile.role}</p>
-      <p class="hero__description">{russianText(profile.description)}</p>
+      <h1 id="hero-title">
+        <span>{russianText(profile.name)}</span>
+      </h1>
+      <p class="hero__role">
+        <span>{profile.role}</span>
+      </p>
+      <p class="hero__description">
+        <span>{bioDescription}</span>
+      </p>
     </div>
     <nav class="hero__actions" aria-label="Разделы портфолио">
       <div class="hero__action-row">
