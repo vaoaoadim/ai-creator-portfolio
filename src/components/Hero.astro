@@ -61,3 +61,35 @@ const bioDescription = russianText(profile.description).replace(
     </nav>
   </div>
 </header>
+
+<script>
+  const hero = document.querySelector('#home');
+  const layer = hero?.querySelector<HTMLElement>('.hero__background');
+  const bio = hero?.querySelector('.hero__bio');
+  const content = hero?.querySelector('.hero__content');
+
+  if (layer && bio && content) {
+    const background = layer;
+    const text = bio;
+    const updateCutout = () => {
+      const bounds = background.getBoundingClientRect();
+      const rect = text.getBoundingClientRect();
+      const left = Math.floor(rect.left - bounds.left);
+      const top = Math.floor(rect.top - bounds.top);
+      const right = Math.ceil(rect.right - bounds.left);
+      const bottom = Math.ceil(rect.bottom - bounds.top);
+
+      background.style.clipPath = `polygon(evenodd,
+        0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+        ${left}px ${top}px, ${right}px ${top}px,
+        ${right}px ${bottom}px, ${left}px ${bottom}px, ${left}px ${top}px
+      )`;
+    };
+
+    const observer = new ResizeObserver(updateCutout);
+    observer.observe(background);
+    observer.observe(content);
+    observer.observe(text);
+    updateCutout();
+  }
+</script>

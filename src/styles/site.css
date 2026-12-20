@@ -22,9 +22,6 @@
 }
 
 :root {
-  --gas-navy: #0a192f;
-  --gas-ash-copper: #825c4b;
-  --gas-light-gray: #f2f2f2;
   --color-accent: #dbfa94;
   --color-accent-hover: #c5e185;
   --color-accent-active: #c1dc82;
@@ -301,7 +298,7 @@ button:not([aria-disabled='true']) {
   max-block-size: none;
   row-gap: var(--section-gap);
   padding: var(--section-pad) var(--gutter);
-  background: var(--gas-navy);
+  background: var(--color-ink);
   --color-focus: var(--color-on-ink);
 }
 
@@ -309,10 +306,7 @@ button:not([aria-disabled='true']) {
   position: absolute;
   inset: 0;
   z-index: -10;
-  background:
-    radial-gradient(ellipse at 18% 20%, var(--gas-ash-copper), transparent 58%),
-    radial-gradient(ellipse at 60% 84%, var(--gas-light-gray), transparent 62%),
-    var(--gas-navy);
+  clip-path: inset(50%);
 }
 
 .hero__contacts,
@@ -385,7 +379,6 @@ button:not([aria-disabled='true']) {
 }
 .hero__bio span {
   padding-inline: 2px;
-  background: var(--color-ink);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
